@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+dist/
+build/
+*.egg-info/
+src/zion_ota_desktop/gen/
+ZionOTA.spec
+.pytest_cache/
+.ruff_cache/
