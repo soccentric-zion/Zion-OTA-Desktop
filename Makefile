@@ -89,10 +89,10 @@ ci-image: docker-install ## Build the CI container (docker/ci.Dockerfile)
 	@docker image inspect zion-ota-desktop-ci >/dev/null 2>&1 || docker build -t zion-ota-desktop-ci -f docker/ci.Dockerfile docker
 
 docker-build: ci-image ## Run make build inside the CI container
-	docker run --rm -u $$(id -u):$$(id -g) -e HOME=/tmp -e QT_QPA_PLATFORM=offscreen -v $(CURDIR):$(CURDIR) -w $(CURDIR) zion-ota-desktop-ci make build
+	docker run --rm -u $$(id -u):$$(id -g) -e HOME=/tmp -e USER=ci -e LOGNAME=ci -e QT_QPA_PLATFORM=offscreen -v $(CURDIR):$(CURDIR) -w $(CURDIR) zion-ota-desktop-ci make build
 
 docker-test: ci-image ## Run make test inside the CI container
-	docker run --rm -u $$(id -u):$$(id -g) -e HOME=/tmp -e QT_QPA_PLATFORM=offscreen -v $(CURDIR):$(CURDIR) -w $(CURDIR) zion-ota-desktop-ci make test
+	docker run --rm -u $$(id -u):$$(id -g) -e HOME=/tmp -e USER=ci -e LOGNAME=ci -e QT_QPA_PLATFORM=offscreen -v $(CURDIR):$(CURDIR) -w $(CURDIR) zion-ota-desktop-ci make test
 
 docker-lint: ci-image ## Run make lint inside the CI container
-	docker run --rm -u $$(id -u):$$(id -g) -e HOME=/tmp -e QT_QPA_PLATFORM=offscreen -v $(CURDIR):$(CURDIR) -w $(CURDIR) zion-ota-desktop-ci make lint
+	docker run --rm -u $$(id -u):$$(id -g) -e HOME=/tmp -e USER=ci -e LOGNAME=ci -e QT_QPA_PLATFORM=offscreen -v $(CURDIR):$(CURDIR) -w $(CURDIR) zion-ota-desktop-ci make lint
