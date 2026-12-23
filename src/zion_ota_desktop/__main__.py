@@ -16,7 +16,7 @@ def main(argv: list[str] | None = None) -> int:
 
     app = QApplication([sys.argv[0], *qt_args])
     app.setApplicationName("Zion OTA")
-    app.setOrganizationName("Soccentric")
+    app.setOrganizationName("SOCCENTRIC")
     loop = qasync.QEventLoop(app)
     asyncio.set_event_loop(loop)
 
