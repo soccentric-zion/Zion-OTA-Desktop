@@ -38,3 +38,12 @@ asks you to trust the device's host key; a changed key is refused.
 pytest -q                          # core flow, SSH tunnel, UI smoke (headless)
 ZION_OTA_SHOTS=/tmp/shots pytest tests/test_ui_smoke.py   # also save screenshots of every screen
 ```
+
+## License
+
+Dual licensed.
+
+- **AGPL-3.0-only:** free for personal use, education, research and prototyping. You can also ship it if you publish your source as the [AGPL](LICENSE) requires.
+- **Production license:** for products that keep their source closed, contact info@soccentric.com.
+
+Third-party code in this repository keeps its own license.
