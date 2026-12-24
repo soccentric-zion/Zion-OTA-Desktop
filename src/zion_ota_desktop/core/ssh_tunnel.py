@@ -146,8 +146,8 @@ class SshTunnel:
                 client_keys=keys or None, known_hosts=([server_key], [], []),
                 connect_timeout=10, keepalive_interval=10, keepalive_count_max=3)
         except asyncssh.PermissionDenied as e:
-            raise AuthFailed(f"{self.username}@{self.host} refused the key. Is your public key in "
-                             f"~{self.username}/.ssh/authorized_keys on the device?") from e
+            raise AuthFailed(f"{self.username}@{self.host} refused the key. Is SSH enabled and your "
+                             "public key added on the device's SSH settings page?") from e
         except (OSError, asyncssh.Error) as e:
             raise Unreachable(f"SSH connection to {self.host}:{self.port} failed: {e}") from e
         try:

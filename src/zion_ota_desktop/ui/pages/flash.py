@@ -327,7 +327,7 @@ class FlashPage(QWidget):
         run = lay.slot_a if lay.slot_a.running else lay.slot_b
         if run.slot == target and run.health == pb.SLOT_HEALTH_TRIAL:
             self.timeline.set_step(5)
-            self.status.setText("The new system is running. Check that it behaves, then confirm it.")
+            self.status.setText("The new system is running. The device confirms it once healthy, or you can confirm it now.")
             self._offer_confirm(run)
         elif run.slot == target:
             self.timeline.set_step(6)
@@ -353,8 +353,8 @@ class FlashPage(QWidget):
         yes = button("Confirm this version", "primary", lambda: spawn(self._confirm(run), self._err))
         back = button("Roll back", "danger", lambda: spawn(self._rollback(), self._err))
         self.flow_banner.set_actions([back, yes])
-        self.flow_banner.show_message(f"{NAME[run.slot]} (version {run.os_version or '?'}) is running on trial. Until you confirm "
-                                      "it, the device may fall back to the previous system.", "warn")
+        self.flow_banner.show_message(f"{NAME[run.slot]} (version {run.os_version or '?'}) is running on trial. The device confirms "
+                                      "it by itself once its health check stays good, and rolls back if it does not.", "warn")
 
     async def _confirm(self, run) -> None:
         try:
