@@ -36,6 +36,7 @@ _MESSAGES = {
     1016: "The package's own checks refused the install.",
     1017: "The update was written but could not be activated.",
     1018: "The update service (swupdate) on the device does not answer.",
+    1019: "The device could not restart itself. It keeps trying; restart it by hand if it stays up.",
 }
 
 
