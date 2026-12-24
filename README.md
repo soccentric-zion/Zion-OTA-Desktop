@@ -30,8 +30,8 @@ pip install -e ".[dev]"
 python -m zion_ota_desktop --demo               # built-in fake device, no hardware needed
 python -m zion_ota_desktop                      # real use: add your device, connect over SSH
 ```
-Your public SSH key must be in `~zion/.ssh/authorized_keys` on the device. The first connection
-asks you to trust the device's host key; a changed key is refused.
+SSH is off on a new device: turn it on and add your public key in the SSH settings of the device's
+web page. The first connection asks you to trust the device's host key; a changed key is refused.
 
 ## Test
 ```bash

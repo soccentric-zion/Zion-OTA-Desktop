@@ -33,6 +33,9 @@ _MESSAGES = {
     1013: "The device's health check is failing.",
     1014: "The upload was rejected.",
     1015: "The package is no longer staged on the device.",
+    1016: "The package's own checks refused the install.",
+    1017: "The update was written but could not be activated.",
+    1018: "The update service (swupdate) on the device does not answer.",
 }
 
 
